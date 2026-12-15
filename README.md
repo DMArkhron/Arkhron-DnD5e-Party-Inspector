@@ -1,45 +1,66 @@
-# Arkhron [D&D5e] — Party Inspector 0.4.3
+# 🛡️ Arkhron — Party Inspector — Foundry VTT
 
-English is the default interface language for new users. Existing language preferences are preserved.
+Consulte os números mais usados do grupo em D&D5e sem abrir cada ficha durante a sessão.
 
-[English documentation](README-EN.md)
+## ✨ Por que usar?
 
-Módulo para o Foundry VTT V14 e D&D 5e (base de dados 5.3.0). Interface em português, exclusiva para mestres. Não modifica fichas, macros, tokens ou dados das campanhas.
+Tenha os dados do grupo à mão para adjudicar encontros e resolver dúvidas sem interromper a sessão.
 
-## Instalação
+## 🎯 Principais recursos
 
-No Foundry, abra **Módulos Adicionais → Instalar Módulo** e cole o manifesto:
+- 🎯 **Painel rápido** — Inspecione tokens selecionados e compare estatísticas lado a lado.
+- 👥 **Painel de grupo** — Fixe personagens, adicione PCs da cena ou arraste atores do diretório.
+- 📋 **Estatísticas preparadas** — Consulte PV, CA, CD de magia, deslocamentos, passivos e resistências conforme a ficha.
+- ⚙️ **Campos configuráveis** — Escolha quais informações aparecem em cada painel.
+
+## ⚙️ Compatibilidade
+
+| Requisito | Versão |
+| --- | --- |
+| Foundry VTT | 14 |
+| Arkhron — Party Inspector | 0.4.3 |
+| D&D5e | 5.3.0 ou superior |
+| [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) | 0.6.0 ou superior |
+
+## 📦 Instalação
+
+1. Na tela inicial do Foundry, abra **Módulos Adicionais → Instalar Módulo**.
+2. Cole o endereço abaixo no campo **Manifest URL**.
+3. Clique em **Instalar** e aguarde o download.
+4. Abra o mundo e ative o **Arkhron Hub** e o **Arkhron — Party Inspector** em **Gerenciar Módulos**.
 
 ```text
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
 ```
 
-Ou baixe o [ZIP da versão 0.4.3](dist/arkhron-party-inspector-v0.4.3.zip) para instalação manual. Requer [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) 0.6.0 ou superior habilitado.
+### Instalação manual
 
-Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules e reabra o aplicativo. Ative o módulo no mundo D&D 5e e recarregue.
+1. Baixe o [ZIP da versão 0.4.3](https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/dist/arkhron-party-inspector-v0.4.3.zip).
+2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-party-inspector`.
+3. Confira se o manifesto está em `Data/modules/arkhron-party-inspector/module.json`.
+4. Abra o Foundry e ative o módulo no mundo.
 
-## Uso
+## 🎮 Primeiros passos
 
-- Selecionar um token abre o painel rápido. Selecione mais de um para comparar.
-- Na aba Arkhron Hub (dragão), use os ícones de cartão, grupo e ajustes para abrir os painéis individual, de grupo e de configuração.
-- No painel rápido, **Fixar** adiciona os tokens selecionados ao grupo.
-- Na visão do grupo, **Selecionados** adiciona a seleção atual; **PCs da cena** adiciona personagens com proprietário jogador. Remova cada cartão individualmente ou limpe a lista.
-- Arraste fichas diretamente do diretório de Atores para a janela do grupo. Elas permanecem disponíveis mesmo sem tokens na cena.
-- Use a busca e expanda/recolha categorias de estatísticas. PV têm barra colorida; CA e CD têm destaque; demais informações aparecem em indicadores e etiquetas.
-- **Ficha** abre a ficha; **Localizar** centraliza a câmera se o token estiver na cena atual.
-- Em Configurações do jogo > Configurar módulos > Party Inspector, use **Configurar campos**. Cada painel tem sua seleção independente.
-- Alt+P abre o grupo. A abertura automática pode ser desligada.
-- O cabeçalho exibe classe(s) e níveis individuais; NPCs sem classes exibem ND quando disponível. As barras de PV são sempre verdes.
-- Selecione o idioma do módulo nas configurações: Português (Brasil), English, Español, Русский, Deutsch, Français ou Italiano. Recarregue quando solicitado. Nomes de fichas, classes e texto personalizado são mantidos conforme os dados do mundo.
+- Abra o menu do Party Inspector no Hub como mestre ou use **Alt+P** para abrir o grupo.
+- Selecione tokens para a consulta rápida ou arraste fichas para a janela do grupo.
+- Use **Ficha** para abrir o ator e **Localizar** para centralizar a câmera quando ele estiver na cena.
 
-As preferências dos campos são configurações locais do cliente; a lista de tokens é salva por mundo e compartilhada entre mestres. O painel usa os UUIDs dos tokens, portanto cópias não vinculadas de NPCs permanecem independentes. Tokens apagados são marcados como indisponíveis. Os campos usam os valores preparados do sistema, e efeitos ativos que modificam esses valores serão refletidos quando o painel atualizar.
+A CD exibida é a CD geral de magia da ficha. Preferências de campos são locais, enquanto a lista do grupo é compartilhada entre mestres do mundo. Consulte a [documentação em inglês](README-EN.md). Testes: `node --test tests/stats.test.mjs`.
 
-CD de magia é a CD geral da ficha, não a CD específica de cada atividade. Um traço sem dados aparece como "—". Resistências condicionais registradas como texto e exceções de propriedades são exibidas quando disponíveis.
+## 🔄 Atualizações
 
-## Validação
+Use **Atualizar** em **Módulos Adicionais** na tela inicial do Foundry. Confira a compatibilidade do manifesto e consulte as [releases](https://github.com/DMArkhron/Arkhron-Party-Inspector/releases) quando houver notas da versão.
 
-Testes de extração de dados incluídos. Execute `node --test tests/stats.test.mjs` dentro da pasta do módulo. O Foundry completo não foi executado no ambiente de desenvolvimento; teste primeiro em um mundo de sandbox.
+## 🐛 Problemas e sugestões
 
-## Idioma / Language
+Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-Party-Inspector/issues) e inclua, quando possível:
 
-Em Configurações do jogo → Configurar módulos, escolha o idioma individual deste módulo: Português (Brasil), English, Español, Русский, Deutsch, Français ou Italiano. Recarregue o mundo quando solicitado. Nomes e conteúdo criados pelo mestre são preservados.
+- As versões do Foundry, do sistema de jogo e do módulo.
+- Os passos para reproduzir o problema.
+- Uma captura de tela ou mensagem relevante.
+- Os outros módulos ativos no mundo.
+
+## 👤 Créditos
+
+**Desenvolvido por DM Arkhron** como módulo independente para o Foundry VTT.
