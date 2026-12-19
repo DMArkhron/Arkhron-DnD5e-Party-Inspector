@@ -17,9 +17,9 @@ Tenha os dados do grupo à mão para adjudicar encontros e resolver dúvidas sem
 
 | Requisito | Versão |
 | --- | --- |
-| Foundry VTT | 14 |
-| Arkhron — Party Inspector | 0.4.3 |
-| D&D5e | 5.3.0 ou superior |
+| Foundry VTT | 13.341 até V14 (faixa declarada no manifesto) |
+| Arkhron — Party Inspector | 0.4.4 |
+| D&D5e | 5.0.4 ou superior |
 | [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) | 0.6.0 ou superior |
 
 ## 📦 Instalação
@@ -30,12 +30,12 @@ Tenha os dados do grupo à mão para adjudicar encontros e resolver dúvidas sem
 4. Abra o mundo e ative o **Arkhron Hub** e o **Arkhron — Party Inspector** em **Gerenciar Módulos**.
 
 ```text
-https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
+https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/module.json
 ```
 
 ### Instalação manual
 
-1. Baixe o [ZIP da versão 0.4.3](https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/dist/arkhron-party-inspector-v0.4.3.zip).
+1. Baixe o [ZIP da versão 0.4.4](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip).
 2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-party-inspector`.
 3. Confira se o manifesto está em `Data/modules/arkhron-party-inspector/module.json`.
 4. Abra o Foundry e ative o módulo no mundo.
@@ -50,11 +50,11 @@ A CD exibida é a CD geral de magia da ficha. Preferências de campos são locai
 
 ## 🔄 Atualizações
 
-Use **Atualizar** em **Módulos Adicionais** na tela inicial do Foundry. Confira a compatibilidade do manifesto e consulte as [releases](https://github.com/DMArkhron/Arkhron-Party-Inspector/releases) quando houver notas da versão.
+Use **Atualizar** em **Módulos Adicionais** na tela inicial do Foundry. Confira a compatibilidade do manifesto e consulte as [releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases) quando houver notas da versão.
 
 ## 🐛 Problemas e sugestões
 
-Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-Party-Inspector/issues) e inclua, quando possível:
+Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues) e inclua, quando possível:
 
 - As versões do Foundry, do sistema de jogo e do módulo.
 - Os passos para reproduzir o problema.
