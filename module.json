@@ -39,10 +39,10 @@
   "styles": [
     "styles/inspector.css"
   ],
-  "url": "https://github.com/DMArkhron/Arkhron-Party-Inspector",
-  "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json",
-  "download": "https://github.com/DMArkhron/Arkhron-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip",
-  "readme": "https://github.com/DMArkhron/Arkhron-Party-Inspector#readme",
-  "bugs": "https://github.com/DMArkhron/Arkhron-Party-Inspector/issues",
+  "url": "https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector",
+  "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/module.json",
+  "download": "https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip",
+  "readme": "https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector#readme",
+  "bugs": "https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues",
   "license": "LICENSE"
 }
