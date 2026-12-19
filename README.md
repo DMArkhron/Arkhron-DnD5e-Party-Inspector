@@ -1,5 +1,7 @@
 # 🛡️ Arkhron — Party Inspector — Foundry VTT
 
+[Português (Brasil)](README.md) · [English](README-EN.md) · [Español](README-ES.md) · [Русский](README-RU.md) · [Deutsch](README-DE.md) · [Français](README-FR.md) · [Italiano](README-IT.md)
+
 Consulte os números mais usados do grupo em D&D5e sem abrir cada ficha durante a sessão.
 
 ## ✨ Por que usar?

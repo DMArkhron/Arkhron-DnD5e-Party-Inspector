@@ -1,5 +1,7 @@
 # Arkhron [D&D5e] — Party Inspector
 
+[Português (Brasil)](README.md) · [English](README-EN.md) · [Español](README-ES.md) · [Русский](README-RU.md) · [Deutsch](README-DE.md) · [Français](README-FR.md) · [Italiano](README-IT.md)
+
 [Português](README.md) | Early test version 0.4.3
 
 A GM-only token and party statistics inspector for Foundry VTT 13.341 through V14 and D&D 5e 5.0.4 or newer (as declared in the manifest). Requires Arkhron Hub 0.6.0 or newer. Interface in Brazilian Portuguese, English, Spanish, Russian, German, French and Italian.
