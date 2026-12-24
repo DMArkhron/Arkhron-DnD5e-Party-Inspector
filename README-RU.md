@@ -26,3 +26,11 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 - [ZIP-архив](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases)
 - [Ошибки и предложения](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues)
+
+## Лицензия
+
+[Лицензия Arkhron на бесплатный доступ и распространение v1.0](LICENSES/Arkhron.ru.md)
+
+Использование в платных и заказных играх разрешено. Для продажи копий или взимания платы за доступ к модулю или системе нужно разрешение. Условия распространяются на оригинальные материалы DM Arkhron. Лицензии третьих лиц и условия ранее распространённых версий продолжают действовать.
+
+[Português (Brasil)](LICENSE) · [English](LICENSES/Arkhron.en.md) · [Español](LICENSES/Arkhron.es.md) · [Русский](LICENSES/Arkhron.ru.md) · [Deutsch](LICENSES/Arkhron.de.md) · [Français](LICENSES/Arkhron.fr.md) · [Italiano](LICENSES/Arkhron.it.md)
