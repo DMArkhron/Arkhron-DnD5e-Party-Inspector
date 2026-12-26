@@ -4,7 +4,7 @@
 
 ## Обзор
 
-Панель ведущего со статистикой группы и токенов D&D5e.
+Панель ведущего со статистикой группы и токенов D&D5e. При наведении на токен модуль также показывает, невредимо ли существо, ранено, без сознания или мертво, не раскрывая его хиты. Названия, цвета, проценты и количество состояний можно изменить для каждого типа листа.
 
 ## Установка
 
@@ -16,14 +16,14 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 
 ## Совместимость
 
-- Опубликованная версия **0.4.4**
+- Опубликованная версия **0.6.0**
 - Foundry VTT **13.341 до V14**
 - Система **dnd5e 5.0.4+**
 - Требуется **arkhron-hub 0.6.0+**
 
 ## Ссылки
 
-- [ZIP-архив](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip)
+- [ZIP-архив](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.6.0/arkhron-party-inspector-v0.6.0.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases)
 - [Ошибки и предложения](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues)
 

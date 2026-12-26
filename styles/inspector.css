@@ -113,3 +113,23 @@
 .api-window .api-ability-tile>span { color:var(--api-muted); font-size:11px; font-weight:700; }
 .api-window .api-ability-tile>strong { color:var(--api-text); font-size:20px; line-height:1; font-weight:700; }
 .api-window .api-ability-tile>small { color:var(--api-accent); font-size:12px; opacity:1; font-weight:700; }
+.api-config .api-inline-button { flex:none; width:auto; min-height:30px; padding:0 10px; font-size:12px; white-space:nowrap; }
+.api-config .api-type-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+.api-config .api-type-tabs button { flex:1 1 auto; width:auto; min-height:34px; padding:0 10px; white-space:nowrap; color:var(--api-muted); background:var(--api-card); border:1px solid #ffffff20; border-radius:6px; }
+.api-config .api-type-tabs button[aria-pressed="true"] { color:var(--api-accent); border-color:var(--api-accent); background:#c8a66e24; }
+.api-config .api-health-bar { display:flex; flex:none; gap:2px; height:12px; border-radius:6px; overflow:hidden; }
+.api-config .api-health-bar span { flex:1 1 0; min-width:3px; }
+.api-config .api-state-row { display:grid; grid-template-columns:44px minmax(0,1fr) 84px 84px 32px; align-items:center; gap:8px; padding:7px 8px; background:var(--api-panel); border-radius:6px; }
+.api-config .api-state-zero { grid-template-columns:44px minmax(0,1fr) 208px; }
+.api-config .api-state-head { background:none; padding-block:0; color:var(--api-muted); font-size:11px; }
+.api-config .api-state-row input[type="color"] { width:44px; height:30px; padding:2px; cursor:pointer; }
+.api-config .api-state-row input[type="text"],.api-config .api-state-row input[type="number"] { width:100%; min-width:0; height:30px; }
+.api-config .api-state-row .api-invalid { outline:2px solid #d17575; }
+.api-config .api-state-row button { width:32px; min-height:30px; padding:0; }
+.api-config .api-state-row button:disabled { opacity:.35; cursor:default; }
+.api-config .api-percent { display:flex; align-items:center; gap:4px; color:var(--api-muted); }
+.api-config .api-range { color:var(--api-muted); font-size:12px; }
+.api-config .api-add-state { min-height:32px; border:1px dashed #91816c; background:#a78d5510; color:var(--api-text); }
+.api-config .api-health-editor h3 { margin-top:6px; font-size:13px; }
+.api-config .api-config-footer select { flex:1 1 130px; min-width:0; height:32px; }
+.api-config .api-health-editor .api-config-footer>* { width:auto; min-height:32px; }

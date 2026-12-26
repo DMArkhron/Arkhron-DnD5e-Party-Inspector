@@ -1,0 +1,31 @@
+<section class="api-settings-body api-settings-visual api-health-editor">
+  <header class="api-intro"><i class="fa-solid fa-heart-pulse"></i><div><h2>{{arkhronInspectorT "Estados de vida"}}</h2><p>{{arkhronInspectorT "Altere nomes, cores e porcentagens, e crie ou remova estados para cada tipo de ficha."}}</p></div></header>
+  <nav class="api-type-tabs">{{#each types}}<button type="button" data-type="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"><i class="fa-solid {{icon}}"></i> {{label}}</button>{{/each}}</nav>
+  <div class="api-health-bar" data-bar></div>
+  <div class="api-fields-scroll">
+    <div class="api-state-row api-state-head"><span>{{arkhronInspectorT "Cor"}}</span><span>{{arkhronInspectorT "Nome do estado"}}</span><span>{{arkhronInspectorT "Até"}}</span><span>{{arkhronInspectorT "Faixa de vida"}}</span><span></span></div>
+    {{#each states}}
+    <div class="api-state-row" data-row="{{index}}">
+      <input type="color" data-field="color" value="{{color}}" aria-label="{{arkhronInspectorT "Cor"}}">
+      <input type="text" data-field="name" value="{{name}}" maxlength="40" aria-label="{{arkhronInspectorT "Nome do estado"}}">
+      <label class="api-percent"><input type="number" data-field="percent" value="{{percent}}" min="1" max="100" step="1" aria-label="{{arkhronInspectorT "Até"}}"><span>%</span></label>
+      <span class="api-range" data-range></span>
+      <button type="button" data-remove-state title="{{arkhronInspectorT "Remover estado"}}" aria-label="{{arkhronInspectorT "Remover estado"}}" {{#if ../single}}disabled{{/if}}><i class="fa-solid fa-trash"></i></button>
+    </div>
+    {{/each}}
+    <button type="button" class="api-add-state" data-add {{#if full}}disabled{{/if}}><i class="fa-solid fa-plus"></i> {{arkhronInspectorT "Adicionar estado"}}</button>
+    <h3>{{arkhronInspectorT "Sem vida (0 PV)"}}</h3>
+    {{#each zero}}
+    <div class="api-state-row api-state-zero" data-row="{{row}}">
+      <input type="color" data-field="color" value="{{color}}" aria-label="{{arkhronInspectorT "Cor"}}">
+      <input type="text" data-field="name" value="{{name}}" maxlength="40" aria-label="{{arkhronInspectorT "Nome do estado"}}">
+      <span class="api-range">{{hint}}</span>
+    </div>
+    {{/each}}
+  </div>
+  <footer class="api-actions api-config-footer">
+    <select data-copy aria-label="{{arkhronInspectorT "Copiar de..."}}"><option value="">{{arkhronInspectorT "Copiar de..."}}</option>{{#each others}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+    <button type="button" data-reset><i class="fa-solid fa-rotate-left"></i> {{arkhronInspectorT "Restaurar esta ficha"}}</button>
+    <button type="button" data-save><i class="fa-solid fa-check"></i> {{arkhronInspectorT "Salvar"}}</button>
+  </footer>
+</section>

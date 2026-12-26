@@ -4,7 +4,7 @@
 
 ## Übersicht
 
-Übersicht für die Spielleitung mit Gruppen- und Tokenwerten für D&D5e.
+Übersicht für die Spielleitung mit Gruppen- und Tokenwerten für D&D5e. Beim Überfahren eines Tokens zeigt das Modul außerdem, ob die Kreatur unverletzt, verletzt, bewusstlos oder tot ist, ohne ihre TP zu verraten. Namen, Farben, Prozentwerte und Anzahl der Zustände lassen sich für jeden Bogentyp anpassen.
 
 ## Installation
 
@@ -16,14 +16,14 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 
 ## Kompatibilität
 
-- Veröffentlichte Version **0.4.4**
+- Veröffentlichte Version **0.6.0**
 - Foundry VTT **13.341 bis V14**
 - System **dnd5e 5.0.4+**
 - Erforderlich **arkhron-hub 0.6.0+**
 
 ## Links
 
-- [ZIP-Paket](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip)
+- [ZIP-Paket](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.6.0/arkhron-party-inspector-v0.6.0.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases)
 - [Fehler und Vorschläge](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues)
 

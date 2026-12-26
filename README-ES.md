@@ -4,7 +4,7 @@
 
 ## Descripción
 
-Panel del DJ con estadísticas del grupo y las fichas de D&D5e.
+Panel del DJ con estadísticas del grupo y las fichas de D&D5e. Al pasar el ratón sobre un token, también muestra si la criatura está ilesa, herida, inconsciente o muerta, sin revelar sus PG. Los nombres, colores, porcentajes y la cantidad de estados se pueden editar para cada tipo de ficha.
 
 ## Instalación
 
@@ -16,14 +16,14 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 
 ## Compatibilidad
 
-- Versión publicada **0.4.4**
+- Versión publicada **0.6.0**
 - Foundry VTT **13.341 hasta V14**
 - Sistema **dnd5e 5.0.4+**
 - Obligatorio **arkhron-hub 0.6.0+**
 
 ## Enlaces
 
-- [Paquete ZIP](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip)
+- [Paquete ZIP](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.6.0/arkhron-party-inspector-v0.6.0.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases)
 - [Problemas y sugerencias](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues)
 

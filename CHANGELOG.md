@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+- Novo: janela "Estados de vida", em que o mestre edita nome, cor e porcentagem de cada estado, cria novos (até 20) ou remove, separadamente para cada tipo de ficha.
+- Também são editáveis os textos de 0 PV (Inconsciente e Morto).
+- Nomes de fábrica continuam traduzidos nos sete idiomas; nomes criados pelo mestre aparecem como foram escritos.
+
+## 0.5.0
+- Novo: estado de vida ao passar o mouse sobre um token (Ileso, Levemente ferido, Ferido, Gravemente ferido, Inconsciente, Morto), com textos próprios para veículos.
+- Configuração do mundo define quem vê: todos, só o mestre ou desligado.
+- Se o Health Estimate estiver ativo, o texto do Party Inspector não aparece, para não duplicar, e o mestre recebe um aviso.
+
 ## 0.4.3
 - English is the default language for new users; existing preferences remain unchanged.
 

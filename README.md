@@ -13,6 +13,8 @@ Tenha os dados do grupo à mão para adjudicar encontros e resolver dúvidas sem
 - 🎯 **Painel rápido** — Inspecione tokens selecionados e compare estatísticas lado a lado.
 - 👥 **Painel de grupo** — Fixe personagens, adicione PCs da cena ou arraste atores do diretório.
 - 📋 **Estatísticas preparadas** — Consulte PV, CA, CD de magia, deslocamentos, passivos e resistências conforme a ficha.
+- ❤️ **Estado de vida ao passar o mouse** — Veja sobre o token se a criatura está ilesa, ferida, inconsciente ou morta, sem revelar os PV. O mestre escolhe se todos veem, só ele ou ninguém.
+- 🎨 **Estados de vida editáveis** — Mude nomes, cores e porcentagens, e crie ou remova estados para cada tipo de ficha (personagem, NPC, veículo).
 - ⚙️ **Campos configuráveis** — Escolha quais informações aparecem em cada painel.
 
 ## ⚙️ Compatibilidade
@@ -20,7 +22,7 @@ Tenha os dados do grupo à mão para adjudicar encontros e resolver dúvidas sem
 | Requisito | Versão |
 | --- | --- |
 | Foundry VTT | 13.341 até V14 (faixa declarada no manifesto) |
-| Arkhron — Party Inspector | 0.4.4 |
+| Arkhron — Party Inspector | 0.6.0 |
 | D&D5e | 5.0.4 ou superior |
 | [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) | 0.6.0 ou superior |
 
@@ -37,7 +39,7 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 
 ### Instalação manual
 
-1. Baixe o [ZIP da versão 0.4.4](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip).
+1. Baixe o [ZIP da versão 0.6.0](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.6.0/arkhron-party-inspector-v0.6.0.zip).
 2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-party-inspector`.
 3. Confira se o manifesto está em `Data/modules/arkhron-party-inspector/module.json`.
 4. Abra o Foundry e ative o módulo no mundo.
@@ -48,7 +50,7 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 - Selecione tokens para a consulta rápida ou arraste fichas para a janela do grupo.
 - Use **Ficha** para abrir o ator e **Localizar** para centralizar a câmera quando ele estiver na cena.
 
-A CD exibida é a CD geral de magia da ficha. Preferências de campos são locais, enquanto a lista do grupo é compartilhada entre mestres do mundo. Consulte a [documentação em inglês](README-EN.md). Testes: `node --test tests/stats.test.mjs`.
+A CD exibida é a CD geral de magia da ficha. Preferências de campos são locais, enquanto a lista do grupo é compartilhada entre mestres do mundo. Consulte a [documentação em inglês](README-EN.md). Testes: `node --test tests/*.test.mjs`.
 
 ## 🔄 Atualizações
 
@@ -65,7 +67,7 @@ Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/
 
 ## 👤 Créditos
 
-**Desenvolvido por DM Arkhron** como módulo independente para o Foundry VTT.
+**Desenvolvido por DM Arkhron** como módulo independente para o Foundry VTT. O estado de vida ao passar o mouse foi inspirado no [Health Estimate](https://github.com/mclemente/healthEstimate), de Matheus Clemente; nenhum código foi copiado.
 
 ## Licença
 

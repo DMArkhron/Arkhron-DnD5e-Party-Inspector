@@ -9,7 +9,7 @@ test("all seven locales have a value for every declared key",()=>{
  assert.equal(translate(translationKeys[0],"pt-BR"),translationKeys[0]);
 });
 test("template translation keys are registered",()=>{
- for(const name of ["board.hbs","card.hbs","quick.hbs","settings.hbs"]){const source=readFileSync(new URL("../templates/"+name,import.meta.url),"utf8");const matches=[...source.matchAll(/\{\{arkhronInspectorT "([^"]+)"/g)];assert.ok(matches.length>0,name);for(const match of matches)assert.ok(translationKeys.includes(match[1]),match[1]);}
+ for(const name of ["board.hbs","card.hbs","quick.hbs","settings.hbs","health-states.hbs"]){const source=readFileSync(new URL("../templates/"+name,import.meta.url),"utf8");const matches=[...source.matchAll(/\{\{arkhronInspectorT "([^"]+)"/g)];assert.ok(matches.length>0,name);for(const match of matches)assert.ok(translationKeys.includes(match[1]),match[1]);}
 });
 
 test("new locales render distinct translated labels",()=>{assert.equal(translate("Grupo","de"),"Gruppe");assert.equal(translate("Grupo","fr"),"Groupe");assert.equal(translate("Grupo","it"),"Gruppo");});

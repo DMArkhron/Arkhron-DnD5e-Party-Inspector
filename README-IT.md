@@ -4,7 +4,7 @@
 
 ## Panoramica
 
-Pannello del GM con statistiche del gruppo e dei token di D&D5e.
+Pannello del GM con statistiche del gruppo e dei token di D&D5e. Passando il mouse su un token, mostra anche se la creatura è illesa, ferita, priva di sensi o morta, senza rivelare i suoi PF. Nomi, colori, percentuali e numero degli stati sono modificabili per ogni tipo di scheda.
 
 ## Installazione
 
@@ -16,14 +16,14 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 
 ## Compatibilità
 
-- Versione pubblicata **0.4.4**
+- Versione pubblicata **0.6.0**
 - Foundry VTT **13.341 fino a V14**
 - Sistema **dnd5e 5.0.4+**
 - Obbligatorio **arkhron-hub 0.6.0+**
 
 ## Collegamenti
 
-- [Pacchetto ZIP](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip)
+- [Pacchetto ZIP](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.6.0/arkhron-party-inspector-v0.6.0.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases)
 - [Problemi e suggerimenti](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues)
 

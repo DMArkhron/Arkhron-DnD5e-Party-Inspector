@@ -1,5 +1,7 @@
 import {FIELDS,DEFAULT_QUICK,DEFAULT_BOARD,visualStats,actorClassSummary} from "./stats.mjs";
 import {LANGUAGES,translate,damageLabel,conditionLabel} from "./i18n.mjs";
+import {HealthLabels,healthLanguage,cleanPreset,HEALTH_LABELS,IGNORED_TYPES} from "./health.mjs";
+import {defineHealthEditor} from "./health-editor.mjs";
 const ID="arkhron-party-inspector";
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
 const Base=HandlebarsApplicationMixin(ApplicationV2);
@@ -11,7 +13,30 @@ const isGM=()=>game.user?.isGM && game.system.id==="dnd5e";
 const selected=()=>canvas?.tokens?.controlled??[];
 const localize=s=>game.i18n.localize(s);
 const tokenUuid=t=>t?.document?.uuid;
-let quick, board, settings, refreshTimer;
+let quick, board, settings, healthEditor, refreshTimer;
+const isDnd5e=()=>game.system.id==="dnd5e";
+const otherEstimate=()=>!!game.modules.get("healthEstimate")?.active;
+let healthLang;
+const presetCache=new Map();
+function presetFor(type){
+  if(!presetCache.has(type))presetCache.set(type,cleanPreset(get("healthPresets")?.[type],type));
+  return presetCache.get(type);
+}
+/** Tipos de ficha do mundo que podem ter PV, com os três do D&D5e primeiro. */
+function actorTypes(){
+  const known={character:["Personagem","fa-user"],npc:["NPC","fa-dragon"],vehicle:["Veículo","fa-ship"]};
+  const all=game.documentTypes?.Actor??Object.keys(known);
+  return [...Object.keys(known).filter(t=>all.includes(t)),...all.filter(t=>!known[t]&&!IGNORED_TYPES.includes(t))]
+    .map(id=>({id,label:known[id]?tr(known[id][0]):localize(CONFIG.Actor?.typeLabels?.[id]??id),icon:known[id]?.[1]??"fa-address-card"}));
+}
+const HealthEditor=defineHealthEditor({Base,ID,tr,actorTypes,read:()=>get("healthPresets"),save:v=>set("healthPresets",v)});
+function languageChosen(){try{return game.settings.storage.get("client")?.getItem(ID+".language")!=null;}catch{return false;}}
+const health=new HealthLabels({
+  enabled:()=>{const audience=get("healthAudience");return !otherEstimate()&&(audience==="all"||(audience==="gm"&&game.user.isGM));},
+  presetFor,
+  // Só os nomes de fábrica são traduzidos; os criados pelo mestre aparecem como foram escritos.
+  translate:key=>!HEALTH_LABELS.includes(key)?key:translate(key,healthLang??=healthLanguage({chosen:lang(),explicit:languageChosen(),foundry:game.i18n.lang,supported:Object.keys(LANGUAGES)}))
+});
 class InspectorSettings extends Base {
   static DEFAULT_OPTIONS={id:"api-settings",window:{title:"Party Inspector",resizable:true},position:{width:790,height:690},classes:["api-window","api-config"]};
   get title(){return "Party Inspector — "+tr("Configuração");}
@@ -27,6 +52,7 @@ class InspectorSettings extends Base {
     el.querySelector(".api-settings-visual").addEventListener("change",updateCounts);
     for(const button of el.querySelectorAll("[data-bulk]"))button.addEventListener("click",()=>{for(const input of el.querySelectorAll("input[data-mode='"+button.dataset.target+"']")) input.checked=button.dataset.bulk==="all";updateCounts();});
     updateCounts();
+    el.querySelector("[data-health-editor]").addEventListener("click",openHealthEditor);
     this.element.querySelector("[data-save]").addEventListener("click",async()=>{
       const read=mode=>[...this.element.querySelectorAll("input[data-mode='"+mode+"']:checked")].map(i=>i.value);
       await set("quickFields",read("quick")); await set("boardFields",read("board")); await set("autoOpen",this.element.querySelector("[name=auto]").checked);
@@ -123,6 +149,7 @@ class Board extends Base {
   }
 }
 function openSettings(){if(!isGM())return; settings??=new InspectorSettings();settings.render({force:true});}
+function openHealthEditor(){if(!isGM())return; healthEditor??=new HealthEditor();healthEditor.render({force:true});}
 function openBoard(){if(!isGM())return; board??=new Board();board.render({force:true});}
 function openQuick(){if(!isGM())return;quick??=new Quick();quick.render({force:true});}
 function refresh(){
@@ -138,6 +165,9 @@ Hooks.once("init",()=>{
   for(const [key,value] of Object.entries({quickFields:DEFAULT_QUICK,boardFields:DEFAULT_BOARD}))game.settings.register(ID,key,{scope:"client",config:false,type:Array,default:value,onChange:queueRefresh});
   game.settings.register(ID,"roster",{scope:"world",config:false,type:Array,default:[],onChange:queueRefresh});
   game.settings.register(ID,"autoOpen",{name:tr("Abrir resumo ao selecionar um token"),hint:tr("Abre o painel individual automaticamente para o mestre."),scope:"client",config:true,type:Boolean,default:true});
+  game.settings.register(ID,"healthAudience",{name:tr("Estado de vida ao passar o mouse"),hint:tr("Mostra sobre o token se a criatura está ilesa, ferida, inconsciente ou morta, sem revelar os PV."),scope:"world",config:true,type:String,choices:{all:tr("Todos veem"),gm:tr("Só o mestre vê"),off:tr("Desligado")},default:"all",onChange:()=>health.updateAll()});
+  game.settings.register(ID,"healthPresets",{scope:"world",config:false,type:Object,default:{},onChange:()=>{presetCache.clear();health.updateAll();}});
+  game.settings.registerMenu(ID,"healthStates",{name:tr("Estados de vida"),label:tr("Editar estados de vida"),hint:tr("Altere nomes, cores e porcentagens, e crie ou remova estados para cada tipo de ficha."),icon:"fa-solid fa-heart-pulse",type:HealthEditor,restricted:true});
   game.settings.registerMenu(ID,"options",{name:tr("Campos do Party Inspector"),label:tr("Configurar campos"),hint:tr("Escolha independentemente os campos exibidos em cada painel."),icon:"fa-solid fa-sliders",type:InspectorSettings,restricted:true});
   game.keybindings.register(ID,"board",{name:tr("Abrir painel do grupo"),editable:[{key:"KeyP",modifiers:["Alt"]}],onDown:()=>{if(!isGM())return false;openBoard();return true;},restricted:true});
 });
@@ -147,4 +177,8 @@ Hooks.on("controlToken",(_token,controlled)=>{
   else queueRefresh();
 });
 for(const hook of ["updateActor","deleteActor","updateToken","createToken","deleteToken","createItem","updateItem","deleteItem","createActiveEffect","updateActiveEffect","deleteActiveEffect","canvasReady"])Hooks.on(hook,queueRefresh);
-Hooks.once("ready",()=>{if(isGM())game.modules.get(ID).api={openBoard,openQuick,openSettings,addSelected:()=>addTokens(selected())};});
+// Estado de vida: vale para mestre e jogadores, ao contrário dos painéis.
+Hooks.on("refreshToken",token=>{if(isDnd5e())health.update(token);});
+for(const hook of ["updateActor","createActiveEffect","updateActiveEffect","deleteActiveEffect","createCombatant","updateCombatant","deleteCombatant","deleteCombat"])Hooks.on(hook,()=>{if(isDnd5e())health.updateAll();});
+Hooks.once("ready",()=>{if(isGM()&&otherEstimate()&&get("healthAudience")!=="off")ui.notifications.warn("Party Inspector: "+tr("O módulo Health Estimate está ativo. Desative-o para usar o estado de vida do Party Inspector."));});
+Hooks.once("ready",()=>{if(isGM())game.modules.get(ID).api={openBoard,openQuick,openSettings,openHealthEditor,addSelected:()=>addTokens(selected())};});

@@ -4,7 +4,7 @@
 
 ## Présentation
 
-Tableau du MJ avec les statistiques du groupe et des jetons D&D5e.
+Tableau du MJ avec les statistiques du groupe et des jetons D&D5e. Au survol d’un jeton, le module indique aussi si la créature est indemne, blessée, inconsciente ou morte, sans révéler ses PV. Les noms, couleurs, pourcentages et le nombre d’états sont modifiables pour chaque type de fiche.
 
 ## Installation
 
@@ -16,14 +16,14 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/main/m
 
 ## Compatibilité
 
-- Version publiée **0.4.4**
+- Version publiée **0.6.0**
 - Foundry VTT **13.341 à V14**
 - Système **dnd5e 5.0.4+**
 - Requis **arkhron-hub 0.6.0+**
 
 ## Liens
 
-- [Archive ZIP](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.4.4/arkhron-party-inspector-v0.4.4.zip)
+- [Archive ZIP](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases/download/v0.6.0/arkhron-party-inspector-v0.6.0.zip)
 - [GitHub Releases](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/releases)
 - [Problèmes et suggestions](https://github.com/DMArkhron/Arkhron-DnD5e-Party-Inspector/issues)
 
